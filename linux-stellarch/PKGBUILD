@@ -1,15 +1,15 @@
 # Maintainer: TheWisker <heftig@archlinux.org>
 
 pkgbase=linux-stellarch # <JOY>
-pkgver=6.17.2.arch1
-pkgrel=1
+pkgver=6.17.7.arch1
+pkgrel=2
 pkgdesc='Stellarch Linux'
 arch=(x86_64)
 license=(GPL-2.0-only)
 url='https://github.com/archlinux/linux'
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
-_bore_commit=807683c6cef75ca85a865ceedee9c5c866f3fc75 # Oct 3, 2025
+_bore_commit=5a1cdca160da0bfc625328476d1b2ad70fc8bb11 # Nov 8, 2025
 makedepends=( bc cpio gettext libelf pahole perl python tar xz clang llvm lld )
 options=( !debug !strip )
 
@@ -17,8 +17,7 @@ source=(
     https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign} # Kernel sources
     00_archlinux.patch.zst::${url}/releases/download/${_srctag}/linux-${_srctag}.patch.zst  # Arch Linux patches
     00_archlinux.patch.zst.sig::${url}/releases/download/${_srctag}/linux-${_srctag}.patch.zst.sig  # Arch Linux patches signature
-    bore-scheduler::git+https://github.com/firelzrd/bore-scheduler#commit=${_bore_commit} # BORE Scheduler
-	90_bore_6.17_endif_comment_extra_tokens.patch
+    bore-scheduler::https://github.com/firelzrd/bore-scheduler/archive/${_bore_commit}.tar.gz # BORE Scheduler
     kconfig  # Kernel Compilation Flags
 )
 
@@ -29,20 +28,19 @@ validpgpkeys=(
 )
 
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
-sha256sums=('fdebcb065065f5c1b8dc68a6fb59cda50cdddbf9103d207c2196d55ea764f57f'
+sha256sums=('ddf2ea0d4439e1d57136be3623102af9458f601f5b1cb77e83246e88aea09d0e'
             'SKIP'
-            '33a66e49fc3d2e0aec77175d61fc2f7f96ed2ec562a81018fb251922b4d55fc2'
+            '8bb8d08a419971c0cf96346de3de69c980e0c9a384f46cca49ca9c74eb60343a'
             'SKIP'
-            '25ed582887b019aa5d170797d8ccf91c00a58d6f57c870801169a80d228eecc6'
-            'ab32f6558ea2f875e78c13fddee266ab6bfa90d89a43d2411585e8e22197cda7'
-            '9d5f8084af747225c759c1d732f96b15d7d588ab9a06e15600a3d3bada422cef')
-sha512sums=('3ba4bd85c1a55e074677a154527b488a0d11b6c6947a761cde3000a21b74a07f7d9cc013884633c07475ff09073efd9d3494a7a45b664724f4c363448d6e256a'
+            '818cec554649e1963052508afb1e96020aaf054a542e606504991605378590de'
+            '7a707e2066f27c5c8bef92b73f6e4f43771825e93cc24c964cd26b5badf852c3')
+sha512sums=('f16f28c395374099ccf21d9df654a31746ed3f09376f7f9eca172579787b7b493d3878cb0a44348c2846bba93f7950f04b0e45235152860e4789fdd2aa9711cb'
             'SKIP'
-            'ed9de0ad65161ff7a6272e033509498b190428340308fca73b06c753499b935119fcfbd56bdfac238e626091bcab9fa1bb8320025065ba1219fb2157d83294cb'
+            '122b70818c58fb5880f27e29b60e40a8f5d92f7a0ae4f0e2d2f18db7c7730c62e845e631129cefc85afcd31dd63f9337140ea6ccf9bb2199fd910e02a6e0fcd8'
             'SKIP'
-            '53cba67b0119fb70c6dfcb03e700aefbcc7e55edf862f335c52382321b0457f640f319f2be8f12b13bdcb1d6763efe058da6acd889ea5f9e0c3617c8dcd77d3d'
-            'fd720e77ec9c3a5316b27623dcfcb7347916b45ca1549de7914b5f12c56cbee0e513cb4aca3ff315291d779f3d7ade147c981cda7806ea29602f6f2171234b56'
-            'ad67b1cdf0548640ed3aff9d01dec94e9da64fd53395a1f56ee80040df6bf600c3688e01cf8c2f6b819910c3da64a510e16f74ad66f979317a398beb2de65aab')
+            'ba475c72111788f9fc059cb1cbaeb27e79654c785fe44493bb5e999605ee238cf68bdfac9d58ab252ded90f866d3dcb82cd57ee5b05bd609ab67eadab10de730'
+            'e939f59a679bc8cab81b778826c6865911170143bc41aa0c3875cc6b945f249cc7008d2b82279e72956dcbb1c99ed93c0c446d7ceb4a65aebb7573e183e2e8a8')
+
 
 export KBUILD_BUILD_HOST=stellarch
 export KBUILD_BUILD_USER=$pkgbase
@@ -55,7 +53,7 @@ prepare() {
 	echo "-$pkgrel" > localversion.10-pkgrel
 	echo "${pkgbase#linux}" > localversion.20-pkgname
 
-    cp "../bore-scheduler/patches/stable/linux-${pkgver%.*.*}-bore/"*.patch ../50_bore_scheduler.patch
+   	cat "../bore-scheduler/patches/stable/linux-${pkgver%.*.*}-bore/"*.patch > ../50_bore_scheduler.patch
 
     local src
     for src in ../*.patch; do

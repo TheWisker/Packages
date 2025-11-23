@@ -7,8 +7,12 @@ pkgbase = shikai-theme
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = sed
+	makedepends = findutils
+	optdepends = web-greeter: for using the theme with LightDM
+	optdepends = nody-greeter: for using the theme with LightDM
+	optdepends = sea-greeter: for using the theme with LightDM
 	provides = lightdm-webkit2-theme
-	source = shikai-theme-v1.6.0::git+https://github.com/TheWisker/Shikai#tag=v1.6.0
-	sha512sums = eac2d86cc77e27901a2cb1e0a79128ae9dbaeb4b36c053d159dc5ad5fdb8ea63bfbc2ac9d4d908bce34a72ceccb0d83b5338ae75ca6aba80c7ce083596f0fa90
+	source = shikai-theme-v1.6.0::https://github.com/TheWisker/Shikai/archive/refs/tags/v1.6.0.tar.gz
+	sha512sums = ff1f6db00c7a054fcf3b6c49717f93f36f9132f8afcdc13447d542bd99fa8328790732cccee661aebbf81e4ca80d20104601dc1c142b0cb57c98f000d3380c9e
 
 pkgname = shikai-theme
