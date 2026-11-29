@@ -1,0 +1,103 @@
+# Maintainer: TheWisker <heftig@archlinux.org>
+
+pkgbase=linux-stellarch-vortex
+pkgver=7.3.6
+pkgrel=1
+_cachy_rel=3
+pkgdesc='Stellarch Linux (Vortex)'
+arch=(x86_64)
+license=(GPL-2.0-only)
+url='https://github.com/CachyOS/linux'
+_srcname=cachyos-${pkgver}-${_cachy_rel}
+_bore_commit=f3770b16d069a1bce8dfa63841042137f8b43434 # Nov 1, 2026
+makedepends=( bc cpio gettext libelf openssl pahole perl python tar xz zstd clang llvm lld )
+options=( !debug !strip !lto )
+
+source=(
+    "${url}/releases/download/${_srcname}/${_srcname}.tar.gz"{,.asc} # CachyOS patched Linux sources
+    "0001-bore-cachy.patch::https://raw.githubusercontent.com/CachyOS/kernel-patches/${_bore_commit}/7.3/sched/0001-bore-cachy.patch" # BORE Scheduler
+    kconfig  # Kernel Compilation Flags -> make CC=clang LLVM=1 LLVM_IAS=1 LD=ld.lld MENUCONFIG_COLOR=blackbg menuconfig
+)
+
+validpgpkeys=(
+    E8B9AA39F054E30E8290D492C3C4820857F654FE  # Peter Jung <admin@ptr1337.dev>
+    E18447AC260021D31F3FF6C4C8A2A4774B8B63C4  # Eric Naim <dnaim@cachyos.org>
+)
+
+sha256sums=('e82ccb70388414378ccb559fb6aa5bea525127c89ceb01b75d4b3ab960049893'
+            'SKIP'
+            'd2eaa8e8dbf1f56bfb304f8b437a7dc30a65408f90a93701367baf8adc2173b4'
+            '709aa99163b5f11716f4ee32bbb3828b77eff9517dcc2f4833038f28ed70deb3')
+sha512sums=('fbaef431defd5a399c8aa2f584f36fe1c55378b71dc5b5abfb7e5f7804ec54459206e2efd7cb853ede7d419f9ffcd4faae4839f0ab373e03a7b0bd0ff17eedd3'
+            'SKIP'
+            '95ce0dc39080e549c6c273eff2863b90c47db2d1576e4c9d44265f0b34296d4324803988d09886b4437a52c6b0d554964be7f5396451a2ae348e9be988aa8b97'
+            'e23d9ccc2fe427758c7f21c8b87445a93c3c55962d6e90e987936ed2ead8f058c6b881bbf9ba32ee91b4a770ad75a1687cb729c5a77c6a5ba7bfcab3978f59dd')
+
+export KBUILD_BUILD_HOST=stellarch
+export KBUILD_BUILD_USER=$pkgbase
+export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+_llvm_flags=( CC=clang LLVM=1 LLVM_IAS=1 LD=ld.lld )
+
+prepare() {
+    cd "$_srcname"
+
+    echo -e "\033[1mSetting version...\033[0m"
+    echo "-$pkgrel" > localversion.10-pkgrel
+    echo "${pkgbase#linux}" > localversion.20-pkgname
+
+    local src
+    for src in ../*.patch; do
+        src="${src##*/}"
+        echo -e "\033[1mApplying patch '${src}'...\033[0m"
+        patch -Np1 < "../${src}"
+    done
+
+    echo -e "\033[1mSetting config...\033[0m"
+    cp ../kconfig .config
+    make "${_llvm_flags[@]}" olddefconfig # Updates .config adding new options with default values
+    diff -u ../kconfig .config || true
+
+    make -s kernelrelease > version
+    echo -e "\033[1mPrepared '${pkgbase}' version '$(<version)'\033[0m"
+}
+
+build() {
+    cd "$_srcname"
+    make "${_llvm_flags[@]}" all -j"$(nproc)"
+}
+
+_package() {
+    pkgdesc="The '${pkgdesc}' kernel and modules"
+    depends=( coreutils initramfs kmod )
+    optdepends=( 'linux-firmware: firmware images needed for some devices' )
+    provides=( NTSYNC-MODULE V4L2LOOPBACK-MODULE )
+    replaces=()
+
+    cd "$_srcname"
+    local modulesdir="${pkgdir}/usr/lib/modules/$(<version)"
+
+    echo -e "\033[1mInstalling boot image...\033[0m"
+    # systemd expects to find the kernel here to allow hibernation
+    # https://github.com/systemd/systemd/commit/edda44605f06a41fb86b7ab8128dcf99161d2344
+    install -Dm644 "$(make -s image_name)" "${modulesdir}/vmlinuz"
+
+    # Used by mkinitcpio to name the kernel
+    echo "$pkgbase" | install -Dm644 /dev/stdin "${modulesdir}/pkgbase"
+
+    echo -e "\033[1mInstalling modules...\033[0m"
+    ZSTD_CLEVEL=19 make "${_llvm_flags[@]}" INSTALL_MOD_PATH="${pkgdir}/usr" INSTALL_MOD_STRIP=1 \
+    DEPMOD=/doesnt/exist modules_install  # Suppress depmod
+
+    # remove build link
+    rm "${modulesdir}"/build
+}
+
+pkgname=(
+  "$pkgbase"
+)
+for _p in "${pkgname[@]}"; do
+    eval "package_$_p() {
+        $(declare -f "_package${_p#$pkgbase}")
+        _package${_p#$pkgbase}
+    }"
+done

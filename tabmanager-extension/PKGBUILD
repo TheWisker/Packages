@@ -1,7 +1,7 @@
 # Maintainer: Wisker <TheWisker@protonmail.com>
 
 pkgname=tabmanager-extension
-pkgver=7.1.1
+pkgver=7.4.0
 pkgrel=1
 pkgdesc="WebExtensions for restoring and saving window / tab states"
 arch=('any')
@@ -21,7 +21,7 @@ changelog=
 source=("${pkgname}-${pkgver}::git+https://github.com/sienori/Tab-Session-Manager#tag=${pkgver}")
 noextract=()
 validpgpkeys=()
-sha512sums=('b0462e3e2b4ee7a49f52224449a81239d41c8108bf0683dc294b8edfd240c5f4da641a31481a467593b67b3fe6bf559192fa80835d54a8cd35f78ac0652ce47a')
+sha512sums=('SKIP')
 
 prepare() {
     # Initialize project with npm

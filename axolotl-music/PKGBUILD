@@ -1,0 +1,58 @@
+# Maintainer: Wisker <TheWisker@protonmail.com>
+
+# Get dynamic data
+_release_json="$(curl -s https://api.github.com/repos/PiBOH/axolotl-music/releases/latest)"
+_tag="$(echo "$_release_json" | jq -r .tag_name)"
+_commit="$(echo "$_release_json" | jq -r .target_commitish)"
+
+pkgname=axolotl-music
+pkgver="${_tag//-/.}" # Swap '-' for '.'
+pkgrel=1
+pkgdesc="Material 3 YouTube Music desktop client (Vivi Music DE / Axolotl Music)"
+arch=('x86_64')
+url="https://github.com/PiBOH/axolotl-music"
+license=('GPL-3.0-or-later')
+depends=('libglvnd' 'fontconfig' 'libx11' 'libxtst')
+makedepends=('jdk21-openjdk' 'unzip' 'curl' 'jq')
+provides=('vivi-music-de')
+conflicts=('vivi-music-de')
+options=('!strip')
+install=axolotl-music.install
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/PiBOH/axolotl-music/archive/${_commit}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/axolotl-music-${_commit}"
+    ./gradlew :desktop:createDistributable --no-daemon
+}
+
+package() {
+    local src_root="${srcdir}/axolotl-music-${_commit}"
+    local appdir="${src_root}/desktop/build/compose/binaries/main/app/VIVIMusic"
+
+    install -d "${pkgdir}/opt/${pkgname}"
+    cp -a "${appdir}/." "${pkgdir}/opt/${pkgname}/"
+
+    local icon_file="${src_root}/desktop/icons/logo_vmde.png"
+    if [[ ! -f "$icon_file" ]]; then
+        icon_file="$(find "${src_root}/desktop" -maxdepth 3 -name '*.png' | head -n 1)"
+    fi
+    if [[ -f "$icon_file" ]]; then
+        install -Dm644 "$icon_file" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
+    fi
+
+    install -d "${pkgdir}/usr/share/applications" "${pkgdir}/usr/bin"
+    cat > "${pkgdir}/usr/share/applications/${pkgname}.desktop" <<DESKTOP
+[Desktop Entry]
+Name=Axolotl Music
+Comment=Material 3 YouTube Music desktop client
+Exec=/opt/${pkgname}/bin/VIVIMusic %U
+Icon=${pkgname}
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=VIVIMusic
+DESKTOP
+
+    ln -s "/opt/${pkgname}/bin/VIVIMusic" "${pkgdir}/usr/bin/${pkgname}"
+}
