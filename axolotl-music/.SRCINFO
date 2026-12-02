@@ -1,6 +1,6 @@
 pkgbase = axolotl-music
 	pkgdesc = Material 3 YouTube Music desktop client (Vivi Music DE / Axolotl Music)
-	pkgver = null
+	pkgver = 14.0.1.3_DE.2.0.0.beta6
 	pkgrel = 1
 	url = https://github.com/PiBOH/axolotl-music
 	install = axolotl-music.install
@@ -17,7 +17,7 @@ pkgbase = axolotl-music
 	provides = vivi-music-de
 	conflicts = vivi-music-de
 	options = !strip
-	source = axolotl-music-null.tar.gz::https://github.com/PiBOH/axolotl-music/archive/null.tar.gz
+	source = axolotl-music-14.0.1.3_DE.2.0.0.beta6.tar.gz::https://github.com/PiBOH/axolotl-music/archive/refs/tags/14.0.1.3_DE-2.0.0-beta6.tar.gz
 	sha256sums = SKIP
 
 pkgname = axolotl-music

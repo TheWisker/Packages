@@ -23,15 +23,15 @@ validpgpkeys=()
 sha512sums=('a14f66359a6d13d9635156ab42b195c02446ee7312b4b05af3b36a5753dfa72401495313a12cb85b36773511a6902794e6156fc59fb5e01052c18ea104e5e699')
 
 build() {
-    arch-meson "${srcdir}/${pkgname}-${pkgver}" "${srcdir}/${pkgname}-${pkgver}/build"
-    meson compile -C "${srcdir}/${pkgname}-${pkgver}/build"
+    arch-meson "${srcdir}/Cavasik-${pkgver#v}" "${srcdir}/Cavasik-${pkgver#v}/build"
+    meson compile -C "${srcdir}/Cavasik-${pkgver#v}/build"
 }
 
 check() {
-    meson test -C "${srcdir}/${pkgname}-${pkgver}/build" --print-errorlog
+    meson test -C "${srcdir}/Cavasik-${pkgver#v}/build" --print-errorlog
 }
 
 package() {
-    meson install -C "${srcdir}/${pkgname}-${pkgver}/build" --destdir "${pkgdir}"
-    install -Dm644 "${srcdir}/${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/cavasik"
+    meson install -C "${srcdir}/Cavasik-${pkgver#v}/build" --destdir "${pkgdir}"
+    install -Dm644 "${srcdir}/Cavasik-${pkgver#v}/LICENSE" -t "${pkgdir}/usr/share/licenses/cavasik"
 }

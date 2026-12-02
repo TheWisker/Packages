@@ -1,9 +1,8 @@
 # Maintainer: Wisker <TheWisker@protonmail.com>
 
 # Get dynamic data
-_release_json="$(curl -s https://api.github.com/repos/PiBOH/axolotl-music/releases/latest)"
-_tag="$(echo "$_release_json" | jq -r .tag_name)"
-_commit="$(echo "$_release_json" | jq -r .target_commitish)"
+_release_json="$(curl -s 'https://api.github.com/repos/PiBOH/axolotl-music/releases?per_page=1')"
+_tag="$(echo "$_release_json" | jq -r '.[0].tag_name')"
 
 pkgname=axolotl-music
 pkgver="${_tag//-/.}" # Swap '-' for '.'
@@ -18,16 +17,16 @@ provides=('vivi-music-de')
 conflicts=('vivi-music-de')
 options=('!strip')
 install=axolotl-music.install
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/PiBOH/axolotl-music/archive/${_commit}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/PiBOH/axolotl-music/archive/refs/tags/${_tag}.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-    cd "${srcdir}/axolotl-music-${_commit}"
+    cd "${srcdir}/axolotl-music-${_tag}"
     ./gradlew :desktop:createDistributable --no-daemon
 }
 
 package() {
-    local src_root="${srcdir}/axolotl-music-${_commit}"
+    local src_root="${srcdir}/axolotl-music-${_tag}"
     local appdir="${src_root}/desktop/build/compose/binaries/main/app/VIVIMusic"
 
     install -d "${pkgdir}/opt/${pkgname}"

@@ -34,7 +34,7 @@ options=()
 install=
 changelog=
 source=("${pkgname}-${pkgver}.tar.gz::${_src_url}" "user_settings.py")
-noextract=()
+noextract=("${pkgname}-${pkgver}.tar.gz")
 validpgpkeys=()
 sha512sums=("$(curl -sL "$_checksum_url" |  grep .tar.gz | awk '{print $1}')" 'fd9a7d237ddadaf331d9ab1f62eb0b64da120c1e7becd91bbfc5434cc59fef7d6e7697354de417e2c1e071172820d01f60bb147a410580e4f8d3d1bb5e18d215')
 
@@ -47,7 +47,7 @@ build() {
 
 package() {
     mkdir -p "${pkgdir}/opt/proton-ge"
-    cp -r "${srcdir}/build/${_pkgver}"/* "${pkgdir}/opt/proton-ge"
+    cp -r "${srcdir}/build/${_pkgver}-x86_64"/* "${pkgdir}/opt/proton-ge"
     cp "${srcdir}/user_settings.py" "${pkgdir}/opt/proton-ge/user_settings.py"
 
     # Set correct permissions

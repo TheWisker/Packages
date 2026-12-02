@@ -23,6 +23,9 @@ prepare() {
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
 
+    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
+    export PATH="/usr/lib/jvm/java-8-openjdk/bin:${PATH}"
+
     cmake -B build -S "${srcdir}/${pkgname}-${pkgver}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/ultimmc \
