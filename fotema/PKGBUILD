@@ -33,7 +33,6 @@ makedepends=(
   'cargo'
   'clang'
   'meson'
-  'mold'
 )
 checkdepends=(
   'appstream'
@@ -53,7 +52,6 @@ prepare() {
 
 build() {
   export RUSTUP_TOOLCHAIN=stable
-  RUSTFLAGS+=" -C link-arg=-fuse-ld=mold"
   arch-meson "$pkgname-$pkgver" build
   meson compile -C build
 }

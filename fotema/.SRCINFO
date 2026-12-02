@@ -17,7 +17,6 @@ pkgbase = fotema
 	makedepends = cargo
 	makedepends = clang
 	makedepends = meson
-	makedepends = mold
 	depends = ffmpeg
 	depends = fontconfig
 	depends = gtk4
