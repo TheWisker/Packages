@@ -28,7 +28,7 @@ build() {
 
 package() {
     local src_root="${srcdir}/axolotl-music-${_tag}"
-    local appdir="${src_root}/desktop/build/compose/binaries/main/app/VIVIMusic"
+    local appdir="${src_root}/desktop/build/compose/binaries/main/app/AxolotlMusic"
 
     install -d "${pkgdir}/opt/${pkgname}"
     cp -a "${appdir}/." "${pkgdir}/opt/${pkgname}/"
@@ -46,13 +46,13 @@ package() {
 [Desktop Entry]
 Name=Axolotl Music
 Comment=Material 3 YouTube Music desktop client
-Exec=/opt/${pkgname}/bin/VIVIMusic %U
+Exec=/opt/${pkgname}/bin/AxolotlMusic %U
 Icon=${pkgname}
 Terminal=false
 Type=Application
 Categories=AudioVideo;Audio;Player;
-StartupWMClass=VIVIMusic
+StartupWMClass=AxolotlMusic
 DESKTOP
 
-    ln -s "/opt/${pkgname}/bin/VIVIMusic" "${pkgdir}/usr/bin/${pkgname}"
+    ln -s "/opt/${pkgname}/bin/AxolotlMusic" "${pkgdir}/usr/bin/${pkgname}"
 }
