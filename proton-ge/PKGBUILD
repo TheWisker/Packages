@@ -1,10 +1,11 @@
 # Maintainer: Wisker <TheWisker@protonmail.com>
 
 # Get dynamic data
-_pkgver="$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest | jq -r .tag_name)"
-_download_url="$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest | grep browser_download_url | cut -d\" -f4)"
-_src_url="$(echo "$_download_url" | grep .tar.gz)"
-_checksum_url="$(echo "$_download_url" | grep .sha512sum)"
+_release_json="$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest)"
+_pkgver="$(echo "$_release_json" | jq -r .tag_name)"
+_download_url="$(echo "$_release_json" | grep browser_download_url | cut -d\" -f4)"
+_src_url="$(echo "$_download_url" | grep 'x86_64\.tar\.gz$')"
+_checksum_url="$(echo "$_download_url" | grep 'x86_64\.sha512sum$')"
 
 pkgname=proton-ge-bin
 pkgver="${_pkgver//-/.}" # Swap '-' for '.'
