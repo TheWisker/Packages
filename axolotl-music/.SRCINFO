@@ -1,0 +1,23 @@
+pkgbase = axolotl-music
+	pkgdesc = Material 3 YouTube Music desktop client (Vivi Music DE / Axolotl Music)
+	pkgver = null
+	pkgrel = 1
+	url = https://github.com/PiBOH/axolotl-music
+	install = axolotl-music.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = jdk21-openjdk
+	makedepends = unzip
+	makedepends = curl
+	makedepends = jq
+	depends = libglvnd
+	depends = fontconfig
+	depends = libx11
+	depends = libxtst
+	provides = vivi-music-de
+	conflicts = vivi-music-de
+	options = !strip
+	source = axolotl-music-null.tar.gz::https://github.com/PiBOH/axolotl-music/archive/null.tar.gz
+	sha256sums = SKIP
+
+pkgname = axolotl-music

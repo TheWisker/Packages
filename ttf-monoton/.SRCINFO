@@ -1,0 +1,11 @@
+pkgbase = ttf-monoton
+	pkgdesc = Monoton display font
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://fonts.google.com/specimen/Monoton
+	arch = any
+	license = OFL-1.1
+	source = https://github.com/google/fonts/raw/main/ofl/monoton/Monoton-Regular.ttf
+	sha256sums = SKIP
+
+pkgname = ttf-monoton
