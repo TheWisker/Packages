@@ -26,6 +26,15 @@ package() {
     # Make dir and copy
     mkdir -p "${pkgdir}/usr/share/grub/themes/fluent"
     cp -r "${srcdir}/${pkgname}-${pkgver}/arch"/* "${pkgdir}/usr/share/grub/themes/fluent"
+    # Fix boot_menu overflow above 78% countdown label and scale rows so 5 entries fit cleanly at 1080p
+    sed -i \
+        -e 's/^  height = 65%$/  height = 34%/' \
+        -e 's/^  icon_width = 75$/  icon_width = 52/' \
+        -e 's/^  icon_height = 75$/  icon_height = 52/' \
+        -e 's/^  item_icon_space = 20$/  item_icon_space = 16/' \
+        -e 's/^  item_height = 70$/  item_height = 56/' \
+        -e 's/^  item_spacing = 13$/  item_spacing = 10/' \
+        "${pkgdir}/usr/share/grub/themes/fluent/theme.txt"
     # Set correct permissions recursively
     find "${pkgdir}/usr/share/grub/themes/fluent" -type d -exec chmod 755 {} +
     find "${pkgdir}/usr/share/grub/themes/fluent" -type f -exec chmod 644 {} +
