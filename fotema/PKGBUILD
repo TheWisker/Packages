@@ -45,21 +45,14 @@ sha256sums=('285987f44fccae02f81d085c2d927a5570d25f943dffab788981033ca3b3e113')
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  # Update ffmpeg-sys-next (9.1.1+) for FFmpeg 9.0 / CUDA stub compatibility
+  cargo update -p ffmpeg-sys-next
   cargo fetch --target host-tuple
 }
 
 build() {
   export RUSTUP_TOOLCHAIN=stable
   RUSTFLAGS+=" -C link-arg=-fuse-ld=mold"
-
-  # FFmpeg 8.1+ hwcontext_cuda.h references CUarray and CUDA_ARRAY3D_DESCRIPTOR,
-  # which ffmpeg-sys-next 9.0.1's built-in cuda.h stub omits when cuda is absent
-  cat > "${srcdir}/cuda_stub.h" <<'EOF'
-typedef struct CUarray_st *CUarray;
-typedef struct CUDA_ARRAY3D_DESCRIPTOR_st { int unused; } CUDA_ARRAY3D_DESCRIPTOR;
-EOF
-  export BINDGEN_EXTRA_CLANG_ARGS="${BINDGEN_EXTRA_CLANG_ARGS:+${BINDGEN_EXTRA_CLANG_ARGS} }-include ${srcdir}/cuda_stub.h"
-
   arch-meson "$pkgname-$pkgver" build
   meson compile -C build
 }
