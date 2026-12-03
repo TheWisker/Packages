@@ -1,7 +1,7 @@
 pkgbase = hyperfluent-grub-theme
 	pkgdesc = Fluent, modern, and clean GRUB theme
 	pkgver = v1.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Coopydood/HyperFluent-GRUB-Theme
 	arch = any
 	license = GPL-3.0-or-later
