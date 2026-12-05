@@ -1,7 +1,7 @@
 pkgbase = proton-ge-bin
 	pkgdesc = Compatibility tool for Steam Play based on Wine and additional components
 	pkgver = GE.Proton11.16
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/GloriousEggroll/proton-ge-custom
 	arch = x86_64
 	license = BSD
