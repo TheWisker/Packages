@@ -14,7 +14,6 @@ pkgbase = proton-ge-bin
 	makedepends = tar
 	makedepends = findutils
 	makedepends = curl
-	makedepends = jq
 	depends = python
 	optdepends = kdialog: KDE splash dialog support
 	optdepends = zenity: GNOME splash dialog support

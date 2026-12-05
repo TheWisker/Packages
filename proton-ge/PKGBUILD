@@ -2,7 +2,7 @@
 
 # Get dynamic data
 _release_json="$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest)"
-_pkgver="$(echo "$_release_json" | jq -r .tag_name)"
+_pkgver="$(echo "$_release_json" | grep -m1 '"tag_name":' | cut -d\" -f4)"
 _download_url="$(echo "$_release_json" | grep browser_download_url | cut -d\" -f4)"
 _src_url="$(echo "$_download_url" | grep 'x86_64\.tar\.gz$')"
 _checksum_url="$(echo "$_download_url" | grep 'x86_64\.sha512sum$')"
@@ -15,7 +15,7 @@ arch=('x86_64')
 url="https://github.com/GloriousEggroll/proton-ge-custom"
 license=('BSD' 'LGPL' 'zlib' 'MIT' 'MPL' 'custom')
 depends=('python')
-makedepends=('git' 'tar' 'findutils' 'curl' 'jq')
+makedepends=('git' 'tar' 'findutils' 'curl')
 checkdepends=()
 optdepends=('kdialog: KDE splash dialog support'
   'zenity: GNOME splash dialog support'
