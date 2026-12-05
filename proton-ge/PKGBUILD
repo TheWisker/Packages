@@ -9,7 +9,7 @@ _checksum_url="$(echo "$_download_url" | grep 'x86_64\.sha512sum$')"
 
 pkgname=proton-ge-bin
 pkgver="${_pkgver//-/.}" # Swap '-' for '.'
-pkgrel=1
+pkgrel=2
 pkgdesc="Compatibility tool for Steam Play based on Wine and additional components"
 arch=('x86_64')
 url="https://github.com/GloriousEggroll/proton-ge-custom"
@@ -47,13 +47,11 @@ build() {
 
 package() {
     mkdir -p "${pkgdir}/opt/proton-ge"
-    cp -r "${srcdir}/build/${_pkgver}-x86_64"/* "${pkgdir}/opt/proton-ge"
+    cp -a "${srcdir}/build/${_pkgver}-x86_64"/* "${pkgdir}/opt/proton-ge"
     cp "${srcdir}/user_settings.py" "${pkgdir}/opt/proton-ge/user_settings.py"
 
-    # Set correct permissions
-    find "${pkgdir}/opt/proton-ge" -type d -exec chmod 755 {} +
-    find "${pkgdir}/opt/proton-ge" -type f -exec chmod 644 {} +
-    find "${pkgdir}/opt/proton-ge" -type f -executable -exec chmod 755 {} +
+    # Normalize permissions while preserving executable bits
+    chmod -R u=rwX,go=rX "${pkgdir}/opt/proton-ge"
 
     mkdir -p "${pkgdir}/usr/share/lutris/runners/wine"
     ln -sf "/opt/proton-ge" "${pkgdir}/usr/share/lutris/runners/wine/proton-ge"
