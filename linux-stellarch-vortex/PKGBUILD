@@ -1,15 +1,15 @@
 # Maintainer: TheWisker <heftig@archlinux.org>
 
 pkgbase=linux-stellarch-vortex
-pkgver=7.3.6
+pkgver=7.3.10
 pkgrel=1
-_cachy_rel=3
+_cachy_rel=1
 pkgdesc='Stellarch Linux (Vortex)'
 arch=(x86_64)
 license=(GPL-2.0-only)
 url='https://github.com/CachyOS/linux'
 _srcname=cachyos-${pkgver}-${_cachy_rel}
-_bore_commit=f3770b16d069a1bce8dfa63841042137f8b43434 # Nov 1, 2026
+_bore_commit=fa940361a8192a92a08a0b5199deb06b26955265 # Dec 20, 2026
 makedepends=( bc cpio gettext libelf openssl pahole perl python tar xz zstd clang llvm lld )
 options=( !debug !strip !lto )
 
@@ -22,16 +22,17 @@ source=(
 validpgpkeys=(
     E8B9AA39F054E30E8290D492C3C4820857F654FE  # Peter Jung <admin@ptr1337.dev>
     E18447AC260021D31F3FF6C4C8A2A4774B8B63C4  # Eric Naim <dnaim@cachyos.org>
+    FA8F4EED8E0A3C02E087A18E886DC30D41BCA90F  # Peter Jung <ptr1337@cachyos.org>
 )
 
-sha256sums=('e82ccb70388414378ccb559fb6aa5bea525127c89ceb01b75d4b3ab960049893'
+sha256sums=('b894c1f27a8698f5679a2e2b92f5cba5474be528d4511257f7e09dbef83d978a'
             'SKIP'
-            'd2eaa8e8dbf1f56bfb304f8b437a7dc30a65408f90a93701367baf8adc2173b4'
-            '983321ef0e17f39aebc0ac2b54a3ec2f5378f167743d7976be2b8f1f523c8add')
-sha512sums=('fbaef431defd5a399c8aa2f584f36fe1c55378b71dc5b5abfb7e5f7804ec54459206e2efd7cb853ede7d419f9ffcd4faae4839f0ab373e03a7b0bd0ff17eedd3'
+            '897648e66fbd31bd02f4a5c90fd0eaa30af21b853ddbf48d68a23a1c441687dc'
+            '181ccf41139c76480e61854746dd2904ff9c8c557736a07de6e31e625381484b')
+sha512sums=('7c3bb9a6986779d23d190f8ffbdf8a1c15bd1c799b641e38bcd6994ba90668cdeadb768bc5f6ddbe0d0d581ecd8445e646c48cbfcfa149eb9501f0891d234520'
             'SKIP'
-            '95ce0dc39080e549c6c273eff2863b90c47db2d1576e4c9d44265f0b34296d4324803988d09886b4437a52c6b0d554964be7f5396451a2ae348e9be988aa8b97'
-            '22780f6075c3db1bed57eec561e2fd91271db9611f2c2d74309387056716e232131e6d2459fe3f803a716e6a0f3c2055694a913a3a4550dc5c5eab73b2a3dd3f')
+            'ceee7aee688f584af1e3f5f8a3d95342bb0fad7c3d9bebe19cdbcbd78519f6c4106f0d0bd7649fe8572f692f915457cace6177514d05fdefbb6e464a08f0a28c'
+            'd8de52e09d50cd6488e4e4971cd1b9e1b32df5e68927b41bbeed7b1fc568de71f477eac2763fc722f2be02e57bf73978c35341f04ee4c991b7e2c45b732f7f9d')
 
 export KBUILD_BUILD_HOST=stellarch
 export KBUILD_BUILD_USER=$pkgbase
