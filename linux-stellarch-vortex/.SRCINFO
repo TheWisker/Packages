@@ -1,7 +1,7 @@
 pkgbase = linux-stellarch-vortex
 	pkgdesc = Stellarch Linux (Vortex)
 	pkgver = 7.3.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/CachyOS/linux
 	arch = x86_64
 	license = GPL-2.0-only
@@ -32,11 +32,11 @@ pkgbase = linux-stellarch-vortex
 	sha256sums = b894c1f27a8698f5679a2e2b92f5cba5474be528d4511257f7e09dbef83d978a
 	sha256sums = SKIP
 	sha256sums = 897648e66fbd31bd02f4a5c90fd0eaa30af21b853ddbf48d68a23a1c441687dc
-	sha256sums = 181ccf41139c76480e61854746dd2904ff9c8c557736a07de6e31e625381484b
+	sha256sums = 278f884783a81eb7c2c92c6ba6612eadac4de22c7ab801658822291adc56f925
 	sha512sums = 7c3bb9a6986779d23d190f8ffbdf8a1c15bd1c799b641e38bcd6994ba90668cdeadb768bc5f6ddbe0d0d581ecd8445e646c48cbfcfa149eb9501f0891d234520
 	sha512sums = SKIP
 	sha512sums = ceee7aee688f584af1e3f5f8a3d95342bb0fad7c3d9bebe19cdbcbd78519f6c4106f0d0bd7649fe8572f692f915457cace6177514d05fdefbb6e464a08f0a28c
-	sha512sums = d8de52e09d50cd6488e4e4971cd1b9e1b32df5e68927b41bbeed7b1fc568de71f477eac2763fc722f2be02e57bf73978c35341f04ee4c991b7e2c45b732f7f9d
+	sha512sums = 28d7d7b88cf40d97c3f740feb632117d38d50e651cf29faeca3bc5e8ea99fdf6335de992d3bc646b8c0aad0667d1a39b142fbb050700a8fd11edffe45a5fe96e
 
 pkgname = linux-stellarch-vortex
 	pkgdesc = The 'Stellarch Linux (Vortex)' kernel and modules
